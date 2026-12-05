@@ -1,0 +1,99 @@
+{%- comment -%}
+  Cooking-for-Engineers style grid, drawn from a recipe's front matter:
+
+  before:       optional full-width rows above the grid
+  ingredients:  - { id: beans, amount: 450 g, item: green beans }
+  steps:        - { do: sauté, from: beans, to: salt, note: "Footnote text." }
+
+  A step covers the ingredient rows from `from` down to `to` (or just `from`).
+  Columns are worked out automatically: list steps in the order you do them.
+  A step's `note` becomes a numbered footnote under the grid.
+{%- endcomment -%}
+{%- assign ings = page.ingredients -%}
+{%- assign steps = page.steps -%}
+
+{%- capture lvs -%}{%- for i in ings -%}0{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign lv = lvs | split: "," -%}
+{%- assign sS = "" -%}{%- assign sE = "" -%}{%- assign sC = "" -%}
+{%- assign ncols = 0 -%}
+{%- assign errors = "" -%}
+
+{%- for st in steps -%}
+  {%- assign s = -1 -%}{%- assign e = -1 -%}
+  {%- assign to = st.to | default: st.from -%}
+  {%- for ing in ings -%}
+    {%- if ing.id == st.from -%}{%- assign s = forloop.index0 -%}{%- endif -%}
+    {%- if ing.id == to -%}{%- assign e = forloop.index0 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if s < 0 or e < s -%}
+    {%- capture errors -%}{{ errors }}<li>step “{{ st.do }}”: can’t find ingredient “{% if s < 0 %}{{ st.from }}{% else %}{{ to }}{% endif %}”, or it comes before “{{ st.from }}”.</li>{%- endcapture -%}
+    {%- assign s = -1 -%}{%- assign e = -1 -%}
+  {%- endif -%}
+  {%- assign c = 0 -%}
+  {%- if s >= 0 -%}
+    {%- for r in (s..e) -%}
+      {%- assign v = lv[r] | plus: 0 -%}
+      {%- if v > c -%}{%- assign c = v -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign c1 = c | plus: 1 -%}
+    {%- capture lvs -%}{%- for v in lv -%}{%- if forloop.index0 >= s and forloop.index0 <= e -%}{{ c1 }}{%- else -%}{{ v }}{%- endif -%}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+    {%- assign lv = lvs | split: "," -%}
+    {%- if c1 > ncols -%}{%- assign ncols = c1 -%}{%- endif -%}
+  {%- endif -%}
+  {%- capture sS -%}{{ sS }}{{ s }},{%- endcapture -%}
+  {%- capture sE -%}{{ sE }}{{ e }},{%- endcapture -%}
+  {%- capture sC -%}{{ sC }}{{ c }},{%- endcapture -%}
+{%- endfor -%}
+{%- assign S = sS | split: "," -%}
+{%- assign E = sE | split: "," -%}
+{%- assign C = sC | split: "," -%}
+{%- assign lastcol = ncols | minus: 1 -%}
+{%- assign span = ncols | plus: 1 -%}
+{%- assign fn = 0 -%}
+{%- assign notes = "" -%}
+
+{%- if errors != "" -%}<ul class="grid-errors">{{ errors }}</ul>{%- endif -%}
+<div class="grid-scroll">
+<table class="grid">
+<tbody>
+{%- for t in page.before %}
+<tr class="grid-before"><td colspan="{{ span }}">{{ t }}</td></tr>
+{%- endfor %}
+{%- for ing in ings %}
+{%- assign r = forloop.index0 %}
+<tr><td class="ing">{% if ing.amount %}<span class="amt">{{ ing.amount }}</span> {% endif %}{{ ing.item }}</td>
+{%- if ncols > 0 -%}
+{%- for col in (0..lastcol) -%}
+  {%- assign state = "gap" -%}
+  {%- for st in steps -%}
+    {%- assign i = forloop.index0 -%}
+    {%- assign si = S[i] | plus: 0 -%}
+    {%- assign ei = E[i] | plus: 0 -%}
+    {%- assign ci = C[i] | plus: 0 -%}
+    {%- if si >= 0 and ci == col -%}
+      {%- if si == r -%}
+        {%- assign rows = ei | minus: si | plus: 1 -%}
+        <td class="act" rowspan="{{ rows }}">{{ st.do }}
+        {%- if st.note -%}
+          {%- assign fn = fn | plus: 1 -%}
+          <sup><a href="#fn-{{ fn }}" id="ref-{{ fn }}">{{ fn }}</a></sup>
+          {%- capture notes -%}{{ notes }}<li id="fn-{{ fn }}">{{ st.note }} <a href="#ref-{{ fn }}" aria-label="back to step">↩</a></li>{%- endcapture -%}
+        {%- endif -%}
+        </td>
+        {%- assign state = "done" -%}
+      {%- elsif si < r and ei >= r -%}
+        {%- assign state = "covered" -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if state == "gap" -%}<td class="gap"></td>{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+{%- if notes != "" %}
+<ol class="footnotes">{{ notes }}</ol>
+{%- endif %}

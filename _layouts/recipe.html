@@ -19,6 +19,8 @@ layout: default
     {% if parts.size > 0 %}<p class="muted meta">{{ parts | join: " · " }}</p>{% endif %}
   </header>
 
+  {% if page.ingredients %}{% include recipe-grid.html %}{% endif %}
+
   <div class="recipe-body">
 {{ content }}
   </div>

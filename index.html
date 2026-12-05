@@ -23,7 +23,7 @@ title: Recipes
 <ul class="list" id="list">
   {% for r in recipes %}
   {% assign slug = r.title | downcase %}
-  <li data-cat="{{ r.category | downcase }}" data-search="{{ r.title | downcase | escape }} {{ r.content | strip_html | downcase | normalize_whitespace | escape }}">
+  <li data-cat="{{ r.category | downcase }}" data-search="{{ r.title | downcase | escape }} {{ r.ingredients | map: 'item' | join: ' ' | downcase | escape }} {{ r.content | strip_html | downcase | normalize_whitespace | escape }}">
     <a href="{{ r.url | relative_url }}">{{ slug }}</a>
     <span class="leader" aria-hidden="true"></span>
     <span class="muted small">{{ r.category | downcase }}</span>

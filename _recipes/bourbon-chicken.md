@@ -6,41 +6,39 @@ prep:
 cook:
 oven:
 serves:
-source: 
+source:
+
+ingredients:
+  - { id: chicken,    amount: 907 g,  item: chicken thighs }
+  - { id: onion,      amount: 1 tsp,  item: onion powder }
+  - { id: garlic-pwd, amount: 1 tsp,  item: garlic powder }
+  - { id: paprika,    amount: 1 tsp,  item: paprika }
+  - { id: pepper,                     item: "black pepper, to taste" }
+  - { id: oil,        amount: 1 tbsp, item: avocado oil }
+  - { id: soy,        amount: 90 g,   item: soy sauce }
+  - { id: hoisin,     amount: 1 tbsp, item: hoisin sauce }
+  - { id: ketchup,    amount: 1 tbsp, item: ketchup }
+  - { id: juice,      amount: 125 g,  item: apple juice }
+  - { id: water,      amount: 60 g,   item: water }
+  - { id: vinegar,    amount: 1 tbsp, item: apple cider vinegar }
+  - { id: sugar,      amount: 70 g,   item: light brown sugar }
+  - { id: ginger,     amount: 1 in,   item: ginger }
+  - { id: garlic,     amount: "3",    item: garlic cloves }
+  - { id: cornstarch, amount: 1 tbsp, item: cornstarch }
+  - { id: cold-water, amount: 2 tbsp, item: cold water }
+
+steps:
+  - { do: season, from: chicken, to: pepper, note: "Coat the thighs on all sides." }
+  - { do: grate, from: ginger }
+  - { do: mince, from: garlic }
+  - { do: mix into slurry, from: cornstarch, to: cold-water }
+  - { do: brown, from: chicken, to: oil, note: "Brown both sides in a skillet with the oil. They don't need to be cooked through. Remove and let rest." }
+  - { do: whisk together, from: soy, to: garlic, note: "Whisk in a bowl and set aside." }
+  - { do: cut, from: chicken, to: oil, note: "Cut into bite-size pieces." }
+  - { do: add to pan, from: soy, to: garlic, note: "Pour the sauce into the pan, scrape up the browned bits, and let it reduce by half." }
+  - { do: stir in, from: soy, to: cold-water }
+  - { do: return chicken, from: chicken, to: cold-water, note: "Return the chicken to the pan and simmer until cooked through." }
 ---
-
-## Ingredients
-
-- 2 lbs chicken thighs
-- 1 tsp onion powder
-- 1 tsp garlic powder
-- 1 tsp paprika
-- Black pepper
-- 1 Tbsp avocado oil
-- 1/3 cup soy sauce
-- 1 Tbsp hoisin sauce
-- 1 Tbsp ketchup
-- 1/2 cup apple juice
-- 1/4 cup water
-- 1 Tbsp apple cider vinegar
-- 1/3 cup light brown sugar
-- 1 inch ginger, grated
-- 3 garlic cloves
-- 1 Tbsp cornstarch, dissolved in water
-
-## Method
-
-1. In a bowl, whisk together the soy sauce, hoisin, ketchup, apple
-   juice, water, vinegar, brown sugar, ginger and garlic. Set aside.
-2. Season the chicken thighs with garlic powder, onion powder,
-   paprika and black pepper. Make sure to cover every part.
-3. Add the chicken to a skillet with the avocado oil, letting
-   both sides brown. It doesn't need to be cooked through at this
-   point. Remove and let rest.
-4. Add the sauce to the pan and scrape up any fond. Let it reduce by
-   half before adding the cornstarch slurry.
-5. Add the chicken back in and let it all simmer until it comes up
-   to temp.
 
 ## Notes
 
