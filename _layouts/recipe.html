@@ -3,19 +3,18 @@ layout: default
 ---
 <article>
   <nav class="top">
-    <a href="{{ '/' | relative_url }}">← recipes</a>
+    <a href="{{ '/' | relative_url }}">← Recipes</a>
     <span class="muted">{{ page.url | prepend: site.baseurl }}</span>
   </nav>
 
   <header class="recipe-head">
     <h1>{{ page.title }}</h1>
-    {% if page.category %}<span class="muted">{{ page.category | downcase }}</span>{% endif %}
     {% if page.blurb %}<p>{{ page.blurb }}</p>{% endif %}
     {% assign parts = "" | split: "" %}
-    {% if page.prep %}{% capture p %}prep {{ page.prep }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if page.cook %}{% capture p %}cook {{ page.cook }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if page.oven %}{% capture p %}oven {{ page.oven }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if page.serves %}{% capture p %}serves {{ page.serves }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
+    {% if page.prep %}{% capture p %}Prep {{ page.prep }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
+    {% if page.cook %}{% capture p %}Cook {{ page.cook }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
+    {% if page.oven %}{% capture p %}Oven {{ page.oven }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
+    {% if page.serves %}{% capture p %}Serves {{ page.serves }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
     {% if parts.size > 0 %}<p class="muted meta">{{ parts | join: " · " }}</p>{% endif %}
   </header>
 
@@ -25,7 +24,7 @@ layout: default
 {{ content }}
   </div>
 
-  {% if page.source %}<footer class="muted small">source: {{ page.source }}</footer>{% endif %}
+  {% if page.source %}<footer class="muted small">Source: {% if page.source contains "://" %}<a href="{{ page.source }}">{{ page.source }}</a>{% else %}{{ page.source }}{% endif %}</footer>{% endif %}
 </article>
 <script>
   // Hide any section heading left empty (e.g. "## Notes" with nothing under it).

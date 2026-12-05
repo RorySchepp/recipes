@@ -1,6 +1,5 @@
 ---
 title: Shortbread Cookies
-category: Desserts
 blurb:
 prep: 15 min + 1 hr chilling
 cook: 10 min

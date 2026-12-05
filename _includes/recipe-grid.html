@@ -52,6 +52,24 @@
 {%- assign fn = 0 -%}
 {%- assign notes = "" -%}
 
+<style>
+/* recipe grid styles live here so they ship with the page and are never stuck behind a cached stylesheet */
+.grid-scroll { overflow-x: auto; margin: 0 0 8px; }
+.grid { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; line-height: 1.4; }
+.grid td { border: 1px solid #cfcfcf; padding: 8px 10px; vertical-align: middle; }
+.grid .ing { width: 34%; }
+.grid .amt { font-weight: 600; white-space: nowrap; }
+.grid .act { text-align: center; min-width: 76px; }
+.grid .gap { background: #f0f0f0; border-left: 0; border-right: 0; }
+.grid .grid-before td { text-align: center; }
+.grid sup { font-size: 11px; margin-left: 2px; }
+.grid sup a, .footnotes a { text-decoration: none; }
+.footnotes { margin: 16px 0 0; padding-left: 32px; font-size: 14px; }
+.footnotes li { margin-bottom: 6px; }
+.footnotes a { color: var(--muted); }
+.grid-errors { color: #b00020; font-size: 14px; }
+@media print { .grid-scroll { overflow: visible; } .grid { min-width: 0; } }
+</style>
 {%- if errors != "" -%}<ul class="grid-errors">{{ errors }}</ul>{%- endif -%}
 <div class="grid-scroll">
 <table class="grid">

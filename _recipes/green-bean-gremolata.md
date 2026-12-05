@@ -1,6 +1,5 @@
 ---
 title: Green Bean Gremolata
-category: Sides
 blurb:
 prep:
 cook:

@@ -1,6 +1,5 @@
 ---
 title: Spicy Korean Chicken
-category: Mains
 blurb: Sweet and spicy gochujang chicken thighs, pan-fried until lightly charred.
 prep: 10 min + 30 min marinating
 cook: 15 min

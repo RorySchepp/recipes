@@ -1,6 +1,5 @@
 ---
 title: Bourbon Chicken
-category: Mains
 blurb:
 prep:
 cook:
@@ -9,7 +8,7 @@ serves:
 source:
 
 ingredients:
-  - { id: chicken,    amount: 907 g,  item: chicken thighs }
+  - { id: chicken,    amount: 900 g,  item: chicken thighs }
   - { id: onion,      amount: 1 tsp,  item: onion powder }
   - { id: garlic-pwd, amount: 1 tsp,  item: garlic powder }
   - { id: paprika,    amount: 1 tsp,  item: paprika }
