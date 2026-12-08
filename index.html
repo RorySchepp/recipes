@@ -3,29 +3,9 @@ layout: default
 title: Recipes
 ---
 {% assign recipes = site.recipes | sort: 'title' %}
-<nav class="top">
-  <a href="{{ site.url }}/">← schepp.ca</a>
-  <span class="muted">{{ site.baseurl }}/</span>
-</nav>
-
-<header class="recipe-head">
-  <h1>Recipes</h1>
-</header>
-
-<div class="grid-scroll">
-<table class="index-table">
-  <thead>
-    <tr><th scope="col" class="name">Recipe</th><th scope="col">Prep</th><th scope="col">Cook</th><th scope="col">Serves</th></tr>
-  </thead>
-  <tbody>
-  {%- for r in recipes %}
-    <tr>
-      <td class="name"><a href="{{ r.url | relative_url }}">{{ r.title }}</a></td>
-      {%- if r.prep %}<td>{{ r.prep }}</td>{% else %}<td class="gap"></td>{% endif %}
-      {%- if r.cook %}<td>{{ r.cook }}</td>{% else %}<td class="gap"></td>{% endif %}
-      {%- if r.serves %}<td>{{ r.serves }}</td>{% else %}<td class="gap last"></td>{% endif %}
-    </tr>
-  {%- endfor %}
-  </tbody>
-</table>
-</div>
+<h1 class="title">Recipes</h1>
+<ul class="list">
+{%- for r in recipes %}
+  <li><a href="{{ r.url | relative_url }}"><span class="t">{{ r.title | escape }}</span><span class="m">{{ r.time | escape }}</span></a></li>
+{%- endfor %}
+</ul>

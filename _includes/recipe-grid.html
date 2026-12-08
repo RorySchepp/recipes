@@ -1,117 +1,43 @@
 {%- comment -%}
-  Cooking-for-Engineers style grid, drawn from a recipe's front matter:
+  Tabular recipe card (Cooking for Engineers style), drawn from front matter:
 
-  before:       optional full-width rows above the grid
-  ingredients:  - { id: beans, amount: 450 g, item: green beans }
-  steps:        - { do: sauté, from: beans, to: salt, note: "Footnote text." }
+  setup: ["Preheat oven to 350°F", "Footnote for the setup row."]
+  tree:  [label, footnote, ...inputs]
+         An input is another step, or "amount|ingredient" (raw, no prep words).
+         Use "" for a step with no footnote. Use [null, null, ...] when the
+         grid has no single final cell.
 
-  A step covers the ingredient rows from `from` down to `to` (or just `from`).
-  Columns are worked out automatically: list steps in the order you do them.
-  A step's `note` becomes a numbered footnote under the grid.
+  Steps sit one column right of their latest input; blank cells mark an
+  ingredient waiting. Footnotes are numbered left to right, top to bottom.
 {%- endcomment -%}
-{%- assign ings = page.ingredients -%}
-{%- assign steps = page.steps -%}
-
-{%- capture lvs -%}{%- for i in ings -%}0{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
-{%- assign lv = lvs | split: "," -%}
-{%- assign sS = "" -%}{%- assign sE = "" -%}{%- assign sC = "" -%}
-{%- assign ncols = 0 -%}
-{%- assign errors = "" -%}
-
-{%- for st in steps -%}
-  {%- assign s = -1 -%}{%- assign e = -1 -%}
-  {%- assign to = st.to | default: st.from -%}
-  {%- for ing in ings -%}
-    {%- if ing.id == st.from -%}{%- assign s = forloop.index0 -%}{%- endif -%}
-    {%- if ing.id == to -%}{%- assign e = forloop.index0 -%}{%- endif -%}
-  {%- endfor -%}
-  {%- if s < 0 or e < s -%}
-    {%- capture errors -%}{{ errors }}<li>step “{{ st.do }}”: can’t find ingredient “{% if s < 0 %}{{ st.from }}{% else %}{{ to }}{% endif %}”, or it comes before “{{ st.from }}”.</li>{%- endcapture -%}
-    {%- assign s = -1 -%}{%- assign e = -1 -%}
-  {%- endif -%}
-  {%- assign c = 0 -%}
-  {%- if s >= 0 -%}
-    {%- for r in (s..e) -%}
-      {%- assign v = lv[r] | plus: 0 -%}
-      {%- if v > c -%}{%- assign c = v -%}{%- endif -%}
-    {%- endfor -%}
-    {%- assign c1 = c | plus: 1 -%}
-    {%- capture lvs -%}{%- for v in lv -%}{%- if forloop.index0 >= s and forloop.index0 <= e -%}{{ c1 }}{%- else -%}{{ v }}{%- endif -%}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
-    {%- assign lv = lvs | split: "," -%}
-    {%- if c1 > ncols -%}{%- assign ncols = c1 -%}{%- endif -%}
-  {%- endif -%}
-  {%- capture sS -%}{{ sS }}{{ s }},{%- endcapture -%}
-  {%- capture sE -%}{{ sE }}{{ e }},{%- endcapture -%}
-  {%- capture sC -%}{{ sC }}{{ c }},{%- endcapture -%}
-{%- endfor -%}
-{%- assign S = sS | split: "," -%}
-{%- assign E = sE | split: "," -%}
-{%- assign C = sC | split: "," -%}
-{%- assign lastcol = ncols | minus: 1 -%}
-{%- assign span = ncols | plus: 1 -%}
-{%- assign fn = 0 -%}
-{%- assign notes = "" -%}
-
-<style>
-/* recipe grid styles live here so they ship with the page and are never stuck behind a cached stylesheet */
-.grid-scroll { overflow-x: auto; margin: 0 0 8px; }
-.grid { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; line-height: 1.4; }
-.grid td { border: 1px solid #cfcfcf; padding: 8px 10px; vertical-align: middle; }
-.grid .ing { width: 34%; }
-.grid .amt { font-weight: 600; white-space: nowrap; }
-.grid .act { text-align: center; min-width: 76px; }
-.grid .gap { background: #f0f0f0; border-left: 0; border-right: 0; }
-.grid .grid-before td { text-align: center; }
-.grid sup { font-size: 11px; margin-left: 2px; }
-.grid sup a, .footnotes a { text-decoration: none; }
-.footnotes { margin: 16px 0 0; padding-left: 32px; font-size: 14px; }
-.footnotes li { margin-bottom: 6px; }
-.footnotes a { color: var(--muted); }
-.grid-errors { color: #b00020; font-size: 14px; }
-@media print { .grid-scroll { overflow: visible; } .grid { min-width: 0; } }
-</style>
-{%- if errors != "" -%}<ul class="grid-errors">{{ errors }}</ul>{%- endif -%}
-<div class="grid-scroll">
-<table class="grid">
-<tbody>
-{%- for t in page.before %}
-<tr class="grid-before"><td colspan="{{ span }}">{{ t }}</td></tr>
-{%- endfor %}
-{%- for ing in ings %}
-{%- assign r = forloop.index0 %}
-<tr><td class="ing">{% if ing.amount %}<span class="amt">{{ ing.amount }}</span> {% endif %}{{ ing.item }}</td>
-{%- if ncols > 0 -%}
-{%- for col in (0..lastcol) -%}
-  {%- assign state = "gap" -%}
-  {%- for st in steps -%}
-    {%- assign i = forloop.index0 -%}
-    {%- assign si = S[i] | plus: 0 -%}
-    {%- assign ei = E[i] | plus: 0 -%}
-    {%- assign ci = C[i] | plus: 0 -%}
-    {%- if si >= 0 and ci == col -%}
-      {%- if si == r -%}
-        {%- assign rows = ei | minus: si | plus: 1 -%}
-        <td class="act" rowspan="{{ rows }}">{{ st.do }}
-        {%- if st.note -%}
-          {%- assign fn = fn | plus: 1 -%}
-          <sup><a href="#fn-{{ fn }}" id="ref-{{ fn }}">{{ fn }}</a></sup>
-          {%- capture notes -%}{{ notes }}<li id="fn-{{ fn }}">{{ st.note }} <a href="#ref-{{ fn }}" aria-label="back to step">↩</a></li>{%- endcapture -%}
-        {%- endif -%}
-        </td>
-        {%- assign state = "done" -%}
-      {%- elsif si < r and ei >= r -%}
-        {%- assign state = "covered" -%}
-      {%- endif -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if state == "gap" -%}<td class="gap"></td>{%- endif -%}
-{%- endfor -%}
-{%- endif -%}
-</tr>
-{%- endfor %}
-</tbody>
-</table>
-</div>
-{%- if notes != "" %}
-<ol class="footnotes">{{ notes }}</ol>
-{%- endif %}
+<div class="rcard"></div>
+<script type="application/json" class="rcard-data">{"setup":{{ page.setup | jsonify }},"tree":{{ page.tree | jsonify }}}</script>
+<script>
+{
+  const host=document.currentScript.previousElementSibling.previousElementSibling;
+  const rc=JSON.parse(document.currentScript.previousElementSibling.textContent);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const isLeaf=n=>typeof n==="string";
+  const col=n=>isLeaf(n)?0:1+Math.max(...n.slice(2).map(col));
+  const cells=[],ops=[];let r=0;
+  const put=(row,c,html)=>(cells[row]=cells[row]||[]).push({c,html});
+  function walk(n){
+    const start=r,c=col(n);
+    if(isLeaf(n)){const [q,t]=n.split("|");put(r,0,`<td class="ing"><span class="q">${esc(q)}</span>${esc(t)}</td>`);r++;return {start,end:r,c}}
+    const kids=n.slice(2).map(walk);
+    kids.forEach(k=>{for(let w=k.c+1;w<c;w++)put(k.start,w,`<td class="wait" rowspan="${k.end-k.start}"></td>`)});
+    if(n[0]!=null)ops.push({n,row:start,c,span:r-start});
+    return {start,end:r,c};
+  }
+  const total=col(rc.tree)+(rc.tree[0]!=null?1:0);
+  walk(rc.tree);
+  ops.sort((a,b)=>a.c-b.c||a.row-b.row);
+  const notes=rc.setup&&rc.setup[1]?[rc.setup[1]]:[];
+  ops.forEach(o=>{const k=o.n[1]?notes.push(o.n[1]):0;const fin=o.n===rc.tree;
+    put(o.row,o.c,`<td class="${fin?"fin":"op"}" rowspan="${o.span}">${esc(o.n[0])}${k?`<sup>${k}</sup>`:""}</td>`)});
+  const setupRow=rc.setup?`<tr><td class="setup" colspan="${total}">${esc(rc.setup[0])}${rc.setup[1]?"<sup>1</sup>":""}</td></tr>`:"";
+  const body=cells.map(cs=>`<tr>${cs.sort((a,b)=>a.c-b.c).map(x=>x.html).join("")}</tr>`).join("");
+  host.innerHTML=`<div class="rcwrap"><table class="rc"><tbody>${setupRow}${body}</tbody></table></div>`+
+    (notes.length?`<ol class="notes">${notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:"");
+}
+</script>

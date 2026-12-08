@@ -1,35 +1,11 @@
 ---
 layout: default
 ---
-<article>
-  <nav class="top">
-    <a href="{{ '/' | relative_url }}">← Recipes</a>
-    <span class="muted">{{ page.url | prepend: site.baseurl }}</span>
-  </nav>
-
-  <header class="recipe-head">
-    <h1>{{ page.title }}</h1>
-    {% if page.blurb %}<p>{{ page.blurb }}</p>{% endif %}
-    {% assign parts = "" | split: "" %}
-    {% if page.prep %}{% capture p %}Prep {{ page.prep }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if page.cook %}{% capture p %}Cook {{ page.cook }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if page.oven %}{% capture p %}Oven {{ page.oven }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if page.serves %}{% capture p %}Serves {{ page.serves }}{% endcapture %}{% assign parts = parts | push: p %}{% endif %}
-    {% if parts.size > 0 %}<p class="muted meta">{{ parts | join: " · " }}</p>{% endif %}
-  </header>
-
-  {% if page.ingredients %}{% include recipe-grid.html %}{% endif %}
-
-  <div class="recipe-body">
-{{ content }}
-  </div>
-
-  {% if page.source %}<footer class="muted small">Source: {% if page.source contains "://" %}<a href="{{ page.source }}">{{ page.source }}</a>{% else %}{{ page.source }}{% endif %}</footer>{% endif %}
+<article class="art">
+  <a class="back" href="{{ '/' | relative_url }}">← All recipes</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="m">{% if page.time %}Time <b>{{ page.time | escape }}</b>{% endif %}{% if page.time and page.serves %} · {% endif %}{% if page.serves %}Yield <b>{{ page.serves | escape }}</b>{% endif %}</div>
+  {% if page.tree %}{% include recipe-grid.html %}{% endif %}
+  {% if page.more %}<ul class="more">{% for t in page.more %}<li>{{ t | escape }}</li>{% endfor %}</ul>{% endif %}
+  {% if page.source_url %}<p class="src">Adapted from <a href="{{ page.source_url }}">{{ page.source_name | default: page.source_url | escape }}</a></p>{% endif %}
 </article>
-<script>
-  // Hide any section heading left empty (e.g. "## Notes" with nothing under it).
-  document.querySelectorAll('.recipe-body h2').forEach(function (h) {
-    var n = h.nextElementSibling;
-    if (!n || n.tagName === 'H2') h.remove();
-  });
-</script>

@@ -1,28 +1,9 @@
 ---
-title: Shortbread Cookies
-blurb:
-prep: 15 min + 1 hr chilling
-cook: 10 min
-oven: 350°F
-serves: 16 cookies
-source: https://preppykitchen.com/shortbread-cookies-recipe/
-
-ingredients:
-  - { id: butter,  amount: 142 g, item: "unsalted butter, softened" }
-  - { id: vanilla, amount: ½ tsp, item: vanilla extract }
-  - { id: sugar,   amount: 60 g,  item: powdered sugar }
-  - { id: salt,    amount: ½ tsp, item: kosher salt }
-  - { id: flour,   amount: 180 g, item: all-purpose flour }
-
-steps:
-  - { do: cream, from: butter, to: vanilla }
-  - { do: mix, from: butter, to: salt, note: "Add the powdered sugar and salt and mix until combined." }
-  - { do: mix on low, from: butter, to: flour, note: "Scrape down the bowl, then add the flour on low speed. Scrape again and mix until combined." }
-  - { do: "shape, wrap, chill", from: butter, to: flour, note: "Shape into a rectangular block, wrap in plastic, and chill until firm, at least 1 hour." }
-  - { do: slice ½ in, from: butter, to: flour, note: "Preheat the oven to 350°F. Slice and arrange at least 1 inch apart on a baking sheet lined with parchment." }
-  - { do: bake 350°F, from: butter, to: flour, note: "About 10 minutes, rotating the sheet halfway through." }
-  - { do: cool on rack, from: butter, to: flour }
+title: "Shortbread Cookies"
+time: "25 min + 1 hr chill"
+serves: "16 cookies"
+setup: ["Preheat oven to 350°F","Do this once the dough has chilled. Line a baking sheet with parchment."]
+tree: ["Cool","Cool on a rack.",["Bake 10 min","Rotate the sheet halfway through.",["Slice","Slice and arrange at least 1 inch apart on the lined sheet.",["Shape, chill","Shape into a rectangular block, wrap in plastic and chill until firm, at least 1 hour.",["Mix","Scrape down the bowl, add the flour on low speed, scrape again and mix until combined.",["Mix","Add the sugar, salt and vanilla; mix until combined.",["Cream","Cream the softened butter.","142 g|unsalted butter"],"½ tsp|vanilla extract","60 g|powdered sugar","½ tsp|kosher salt"],"180 g|all-purpose flour"]]]]]
+source_name: "Preppy Kitchen"
+source_url: "https://preppykitchen.com/shortbread-cookies-recipe/"
 ---
-
-## Notes
-
